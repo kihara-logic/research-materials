@@ -6,7 +6,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-3}"
 (lean --version && lake --version) > logs/versions.log
 lake build > logs/build.log 2>&1
 tail -1 logs/build.log
-for check in Check Dependencies ProofSteps AllAxioms; do
+for check in Check Check15 Dependencies ProofSteps AllAxioms; do
   lake env lean -DwarningAsError=true "$check.lean" > "logs/$check.log" 2>&1
   tail -1 "logs/$check.log"
 done

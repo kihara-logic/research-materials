@@ -1,15 +1,35 @@
-import V14
+import V15
 import Lean
 
 /- Check direct references in actual proof terms. A statement carrying a
    hypothesis, a module import or a mention in a comment does not suffice.
-   The five groups follow the definitions, Lemmas 6–7, Proposition 8,
+   The first five groups follow the definitions, Lemmas 6–7, Proposition 8,
    the construction in §4, and the lower bound. Include the sentence-level
    corollaries even where the main argument computes with type codes. -/
 open Lean in
 run_cmd do
   let env ← getEnv
   let steps : Array (Name × Array Name) := #[
+    -- Section 6 and the final conjunction
+    (`V15.theorem2, #[`V14Audit.theorem2_paper, `V15.proposition13, `NK.optimal]),
+    (`V15.proposition13, #[`V15.split_eq, `NK.proposition13, `NK.nonKTrivial]),
+    (`V15.lemma12, #[`NK.lemma12, `V14Comparison.theory_eq]),
+    (`V15.number_spec, #[`NK.lower, `V15.stage_count, `NK.fixed]),
+    (`NK.optimal, #[`NK.indexed, `NK.safe, `NK.header_len]),
+    (`NK.clockOptimal, #[`NK.realize, `NK.optimal]),
+    (`NK.proposition13, #[`NK.lemma12, `NK.smallWidth, `NK.decodeCost, `NK.recurrent_first, `NK.recover]),
+    (`NK.nonKTrivial, #[`NK.excess, `NK.proposition13]),
+    (`NK.excess, #[`NK.growth, `NK.lower]),
+    (`NK.recover, #[`NK.read_correct, `V14Comparison.eventually_final, `HFSplit.mem_refs]),
+    (`NK.decodeCost, #[`NK.transform, `NK.prTicket, `NK.uniqueTicket]),
+    (`NK.smallWidth, #[`NK.describe, `NK.lower, `NK.index_det]),
+    (`NK.read_correct, #[`NK.fits, `NK.answer_initial, `V14Comparison.split_card]),
+    (`NK.lemma12, #[`NK.graph_exists, `NK.limit, `NK.sameZ, `NK.unbounded, `NK.prLast]),
+    (`NK.sameZ, #[`NK.psi_iff, `NK.index_at, `NK.depthPsi, `NK.word_ext]),
+    (`NK.psi_iff, #[`HFSplit.Form.sat_rel, `HFSplit.Form.sat_scott, `NK.bitSat, `NK.fresh_inj]),
+    (`NK.coreSat, #[`NK.nowSat, `NK.laterOrd, `NK.column_bit]),
+    (`NK.graph_exists, #[`NK.output, `HF14.S.en]),
+    (`NK.limit, #[`NK.raw_free, `NK.raw_mono]),
     (`V14Audit.theorem2_paper, #[
       `V14Audit.paper_ce, `V14Audit.paperSplit_iff, `V14Comparison.proposition8_paper, `V14Audit.noncomputable_paper]),
     (`V14Audit.paper_ce, #[

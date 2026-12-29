@@ -1,7 +1,7 @@
 name = "HFSplit"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["V14"]
+defaultTargets = ["V15"]
 
 [[require]]
 name = "mathlib"
@@ -16,3 +16,9 @@ name = "Paper"
 
 [[lean_lib]]
 name = "V14"
+
+[[lean_lib]]
+name = "NonKTrivial"
+
+[[lean_lib]]
+name = "V15"

@@ -1,4 +1,4 @@
-import V14
+import V15
 import Lean
 
 open Lean in
@@ -10,7 +10,7 @@ run_cmd do
   for (n, ci) in env.constants do
     let some idx := env.getModuleIdxFor? n | continue
     let m := env.header.moduleNames[idx.toNat]!
-    unless (`HFSplit).isPrefixOf m || (`Paper).isPrefixOf m || (`V14).isPrefixOf m do continue
+    unless (`HFSplit).isPrefixOf m || (`Paper).isPrefixOf m || (`V14).isPrefixOf m || (`NonKTrivial).isPrefixOf m || (`V15).isPrefixOf m do continue
     unless mods.contains m do mods := mods.push m
     if let .axiomInfo _ := ci then throwError "New axiom: {n}"
     if let .thmInfo _ := ci then thms := thms + 1
